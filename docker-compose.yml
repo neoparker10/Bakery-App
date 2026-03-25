@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  nextjs-app:
+    build: .
+    ports:
+      - "3600:3600"  # Matches your package.json port
+    volumes:
+      - .:/app
+      - /app/node_modules  # Preserve node_modules
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+    networks:
+      - nextjs-network
+
+networks:
+  nextjs-network:
+    driver: bridge
